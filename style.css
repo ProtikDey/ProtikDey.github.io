@@ -597,10 +597,11 @@ h2 { font-size: 1.6rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--b
 .last-updated {
     position: absolute;
     top: 0.75rem;
-    right: 1.5rem;
+    right: 2.0rem;
     margin: 0;
     font-size: 1rem;
     font-weight: 700;
+    color: var(--indigo);
 }
 
 @media (max-width: 768px) {
@@ -609,5 +610,6 @@ h2 { font-size: 1.6rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--b
         padding: 0.5rem 1rem;
         text-align: right;
         font-weight: 700;
+        color: var(--indigo);
     }
 }
