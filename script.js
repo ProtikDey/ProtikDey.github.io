@@ -4,6 +4,50 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // ---------------------------------------------
+// Name pronunciation
+// Plays the recording named in data-audio. If it can't be played
+// (for example, not uploaded yet), the browser's own voice is used.
+// ---------------------------------------------
+const pronounceBtn = document.getElementById('pronounce-btn');
+
+if (pronounceBtn) {
+  const recording = new Audio();
+  recording.preload = 'none';
+  recording.src = pronounceBtn.dataset.audio;
+  const synth = window.speechSynthesis;
+  let recordingFailed = false;
+
+  const setPlaying = (on) => pronounceBtn.classList.toggle('is-playing', on);
+
+  const speakName = () => {
+    if (!synth) { setPlaying(false); return; }
+    synth.cancel();
+    // A Bengali voice says the name most accurately; otherwise use an English respelling
+    const bengali = synth.getVoices().find(v => v.lang.toLowerCase().startsWith('bn'));
+    const utterance = new SpeechSynthesisUtterance(bengali ? 'প্রতীক দে' : 'Proh-teek Dey');
+    if (bengali) utterance.voice = bengali;
+    utterance.lang = bengali ? bengali.lang : 'en-US';
+    utterance.rate = 0.8;
+    utterance.onend = utterance.onerror = () => setPlaying(false);
+    synth.speak(utterance);
+  };
+
+  if (synth) synth.getVoices(); // some browsers load the voice list on first request
+  recording.addEventListener('ended', () => setPlaying(false));
+
+  pronounceBtn.addEventListener('click', () => {
+    setPlaying(true);
+    if (recordingFailed) { speakName(); return; }
+    recording.currentTime = 0;
+    recording.play().catch((err) => {
+      if (err.name === 'AbortError') return;
+      recordingFailed = true;
+      speakName();
+    });
+  });
+}
+
+// ---------------------------------------------
 // Active landmark highlighting
 // Mirrors how assistive tech announces the current
 // landmark as a reader moves through the page.
