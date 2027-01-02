@@ -41,7 +41,7 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;        /* main content font size — edit this */
-  font-weight: 400;       /* main content font weight — edit this (400–600) */
+  font-weight: 475;       /* main content font weight — edit this (400–600) */
   line-height: 1.65;
 }
 
